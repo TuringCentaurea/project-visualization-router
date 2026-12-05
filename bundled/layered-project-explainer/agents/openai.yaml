@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目分层交互讲解"
+  short_description: "将软件和数据项目做成视觉清晰、可逐层探索、可追溯证据的交接产品"
+  default_prompt: "使用 $layered-project-explainer，把这个项目做成运营人员易懂、开发人员可深入、工程人员可追溯的交互讲解，并核验最终视觉效果。"

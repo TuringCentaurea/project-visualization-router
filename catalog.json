@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "sources_checked_at": "2026-12-05",
+  "skills": [
+    {
+      "id": "layered-project-explainer",
+      "description": "分层项目讲解：业务、机制、证据共享上下文，视觉质量可验收。",
+      "category": "explain",
+      "capabilities": [
+        "project-explanation",
+        "layered-handoff",
+        "visual-quality"
+      ],
+      "use_when": [
+        "软件和 BI 项目交接",
+        "运营到开发逐层阅读"
+      ],
+      "avoid_when": [
+        "仅修改既有页面字号"
+      ],
+      "depends_on": [],
+      "runtime": [],
+      "required_files": [
+        "SKILL.md"
+      ],
+      "source": {
+        "type": "bundled",
+        "path": "bundled/layered-project-explainer",
+        "revision": "1.0.0"
+      },
+      "license": "MIT"
+    },
+    {
+      "id": "project-evidence-tracer",
+      "description": "追溯图表、组件、API、SQL 和源字段的真实证据。",
+      "category": "trace",
+      "capabilities": [
+        "data-lineage",
+        "sql",
+        "architecture",
+        "source-evidence"
+      ],
+      "use_when": [
+        "来源未明确",
+        "真实仓库与 SQL 血缘分析"
+      ],
+      "avoid_when": [
+        "仅做 UI 精修"
+      ],
+      "depends_on": [],
+      "runtime": [],
+      "required_files": [
+        "SKILL.md"
+      ],
+      "source": {
+        "type": "bundled",
+        "path": "bundled/project-evidence-tracer",
+        "revision": "1.0.0"
+      },
+      "license": "MIT"
+    },
+    {
+      "id": "visual-explainer",
+      "description": "制作 HTML 机制解释、步骤回放和项目回顾。",
+      "category": "render",
+      "capabilities": [
+        "project-explanation",
+        "html",
+        "2d",
+        "stepper"
+      ],
+      "use_when": [
+        "独立 HTML 讲解",
+        "机制可视化与项目回顾"
+      ],
+      "avoid_when": [
+        "只需源数据提取"
+      ],
+      "depends_on": [],
+      "runtime": [
+        "Node.js for renderer",
+        "Browser for visual verification; inspect upstream references for optional dependencies"
+      ],
+      "required_files": [
+        "SKILL.md",
+        "kit/render.mjs",
+        "references/style-guide.md"
+      ],
+      "source": {
+        "repo": "nicobailon/visual-explainer",
+        "ref": "916b21212eac7ed002d00ef5dd12695099775521",
+        "subdir": "plugins/visual-explainer",
+        "type": "github"
+      },
+      "license": "MIT"
+    },
+    {
+      "id": "impeccable",
+      "description": "产品界面的布局、文字、视觉层级、动效和适配。",
+      "category": "design",
+      "capabilities": [
+        "ui-design",
+        "visual-quality",
+        "polish",
+        "responsive"
+      ],
+      "use_when": [
+        "已有界面精修",
+        "产品体验、布局、字体与引导"
+      ],
+      "avoid_when": [
+        "仅后端分析或 SQL 取数"
+      ],
+      "depends_on": [],
+      "runtime": [
+        "Upstream launcher may download a platform binary on first use",
+        "Browser for rendered UI review"
+      ],
+      "required_files": [
+        "SKILL.md",
+        "reference/routing.md",
+        "scripts/impeccable",
+        "scripts/impeccable.cmd"
+      ],
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "ref": "fd00b34ef636a3b69b82e500b18370664dc9274e",
+        "subdir": ".agents/skills/impeccable",
+        "type": "github"
+      },
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "blueprint",
+      "description": "用具体部件与短句逐步说明一个机制。",
+      "category": "render",
+      "capabilities": [
+        "mechanism",
+        "2d",
+        "stepper",
+        "metaphor"
+      ],
+      "use_when": [
+        "缓存 抽屉 队列",
+        "蓝图与专利纸风格的短机制讲解"
+      ],
+      "avoid_when": [
+        "任意在线问答服务",
+        "需要真实三维空间模型"
+      ],
+      "depends_on": [],
+      "runtime": [
+        "Node.js",
+        "Playwright/browser for frame verification; see upstream setup"
+      ],
+      "required_files": [
+        "SKILL.md",
+        "runtime/blueprint.js",
+        "scripts/check.mjs",
+        "scripts/build.mjs",
+        "references/craft.md"
+      ],
+      "source": {
+        "repo": "intincrab/blueprint",
+        "ref": "540191d2c05c8d54ddc027724589821bff9f0c4c",
+        "subdir": ".",
+        "type": "github"
+      },
+      "license": "MIT"
+    },
+    {
+      "id": "threejs-fundamentals",
+      "description": "三维场景、相机、层次与渲染基础。",
+      "category": "spatial",
+      "capabilities": [
+        "3d",
+        "scene",
+        "spatial"
+      ],
+      "use_when": [
+        "三维 3D 拆解 旋转 空间结构"
+      ],
+      "avoid_when": [
+        "二维已经足够表达"
+      ],
+      "depends_on": [],
+      "runtime": [
+        "Existing or newly scoped Three.js project and a WebGL/WebGPU-capable browser"
+      ],
+      "required_files": [
+        "SKILL.md"
+      ],
+      "source": {
+        "repo": "CloudAI-X/threejs-skills",
+        "ref": "0e181866f095b5f06d005133876e926515390d95",
+        "subdir": "skills/threejs-fundamentals",
+        "type": "github"
+      },
+      "license": "MIT"
+    },
+    {
+      "id": "threejs-interaction",
+      "description": "三维选择、点击、拖拽、相机和对象控制。",
+      "category": "spatial",
+      "capabilities": [
+        "3d",
+        "interaction",
+        "picking"
+      ],
+      "use_when": [
+        "点击选择部件",
+        "交互 拖拽 旋转 interaction"
+      ],
+      "avoid_when": [
+        "只生成静态图片"
+      ],
+      "depends_on": [
+        "threejs-fundamentals"
+      ],
+      "runtime": [
+        "Three.js runtime and browser"
+      ],
+      "required_files": [
+        "SKILL.md"
+      ],
+      "source": {
+        "repo": "CloudAI-X/threejs-skills",
+        "ref": "0e181866f095b5f06d005133876e926515390d95",
+        "subdir": "skills/threejs-interaction",
+        "type": "github"
+      },
+      "license": "MIT"
+    },
+    {
+      "id": "threejs-animation",
+      "description": "三维对象随时间变化的动画。",
+      "category": "spatial",
+      "capabilities": [
+        "3d",
+        "animation",
+        "motion"
+      ],
+      "use_when": [
+        "拆解动画",
+        "时间变化 animation"
+      ],
+      "avoid_when": [
+        "仅静态结构"
+      ],
+      "depends_on": [
+        "threejs-fundamentals"
+      ],
+      "runtime": [
+        "Three.js runtime and browser"
+      ],
+      "required_files": [
+        "SKILL.md"
+      ],
+      "source": {
+        "repo": "CloudAI-X/threejs-skills",
+        "ref": "0e181866f095b5f06d005133876e926515390d95",
+        "subdir": "skills/threejs-animation",
+        "type": "github"
+      },
+      "license": "MIT"
+    },
+    {
+      "id": "threejs-react-three-fiber",
+      "description": "在 React 项目中构建三维场景和交互。",
+      "category": "spatial",
+      "capabilities": [
+        "3d",
+        "react",
+        "react-three-fiber"
+      ],
+      "use_when": [
+        "React 项目已有或明确采用 React Three Fiber"
+      ],
+      "avoid_when": [
+        "项目不使用 React"
+      ],
+      "depends_on": [
+        "threejs-fundamentals"
+      ],
+      "runtime": [
+        "React and React Three Fiber project; inspect upstream version requirements"
+      ],
+      "required_files": [
+        "SKILL.md"
+      ],
+      "source": {
+        "repo": "CloudAI-X/threejs-skills",
+        "ref": "0e181866f095b5f06d005133876e926515390d95",
+        "subdir": "skills/threejs-react-three-fiber",
+        "type": "github"
+      },
+      "license": "MIT"
+    }
+  ]
+}

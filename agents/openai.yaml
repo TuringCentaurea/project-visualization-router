@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目可视化 Skill 路由器"
+  short_description: "按项目任务筛选、定位和按需安装子技能，组织分层交接与高质量视觉讲解"
+  default_prompt: "使用 $project-visualization-router，根据当前项目需求选择必要的子 skill，检查本地状态，按需安装并读取后完成任务。"

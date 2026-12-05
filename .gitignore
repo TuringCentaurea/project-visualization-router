@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.agents/
+.router-tmp-*/
+demo-skills/
+.DS_Store
