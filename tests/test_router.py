@@ -2,7 +2,10 @@ import copy
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -22,6 +25,16 @@ class RouterTests(unittest.TestCase):
         matches = router.find(self.catalog, capabilities=["3d", "interaction"])
         self.assertEqual([e["id"] for e in matches], ["threejs-interaction"])
         self.assertEqual(router.find(self.catalog, capabilities=["unrelated-capability"]), [])
+
+    def test_cli_emits_utf8_json_under_legacy_stdout_encoding(self):
+        for encoding in ("ascii", "cp1252"):
+            with self.subTest(encoding=encoding):
+                env = dict(os.environ, PYTHONIOENCODING=encoding, PYTHONUTF8="0")
+                result = subprocess.run([sys.executable, str(ROOT / "scripts" / "router.py"), "find", "--capability", "data-lineage"], env=env, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                payload = json.loads(result.stdout.decode("utf-8"))
+                self.assertEqual(payload["skills"][0]["id"], "project-evidence-tracer")
+                self.assertIn("真实证据", payload["skills"][0]["description"])
 
     def test_dependencies_are_ordered_and_deduplicated(self):
         result = router.ordered(self.catalog, ["threejs-interaction", "threejs-animation"])

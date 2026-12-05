@@ -246,6 +246,10 @@ def install_one(entry: dict, dest: Path, root: Path = ROOT) -> dict:
 
 
 def main() -> int:
+    # JSON is a UTF-8 interface even when Windows redirects output using a legacy code page.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     search = commands.add_parser("find")
